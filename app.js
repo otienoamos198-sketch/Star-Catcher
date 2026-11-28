@@ -42,7 +42,7 @@ star.onclick = function() {
     winnerDiv.innerText = "🏆 WINNER! 🏆You Are A Star Catcher Champion! 🏆";
     winnerDiv.style.display = "block";
     star.style.display = "none";
-    alert("🏆 CONGRATULATIONS! You caught 30 stars! YOU WIN! 🏆");
+    document.getElementById('winPopup').classList.remove('hidden');
   }
 };
 
@@ -82,3 +82,8 @@ function burstStars() {
     setTimeout(() => pop.remove(), 800);
   }
 }
+document.getElementById('closePopup').addEventListener('click', function() {
+  document.getElementById('winPopup').classList.add('hidden');
+  // restart the game here - same code as your Play Again button
+  location.reload();
+});
