@@ -14,10 +14,16 @@ let dy = 0.7;
 function moveStar() {
   x = x + dx;
   y = y + dy;
-  if (x + 65 >= 500) { dx = -dx; x = 500 - 65; }
+
+  const game = document.getElementById('game');
+  const maxX = game.clientWidth - 65;
+  const maxY = game.clientHeight - 65;
+
+  if (x >= maxX) { dx = -dx; x = maxX; }
   if (x <= 0) { dx = -dx; x = 0; }
-  if (y + 65 >= 400) { dy = -dy; y = 400 - 65; }
+  if (y >= maxY) { dy = -dy; y = maxY; }
   if (y <= 0) { dy = -dy; y = 0; }
+
   star.style.left = x + "px";
   star.style.top = y + "px";
 }
@@ -26,13 +32,14 @@ let starMover = setInterval(moveStar, 20);
 
 star.onclick = function() {
   score++;
+  burstStars();
   scoreDiv.innerText = "Score: " + score;
 
   // WINNER CHECK - 30 catches!
   if (score >= 30) {
     clearInterval(countdown);
     clearInterval(starMover);
-    winnerDiv.innerText = "🏆 WINNER! 🏆 Amos, You Are A Star Catcher Champion! 🏆";
+    winnerDiv.innerText = "🏆 WINNER! 🏆You Are A Star Catcher Champion! 🏆";
     winnerDiv.style.display = "block";
     star.style.display = "none";
     alert("🏆 CONGRATULATIONS! You caught 30 stars! YOU WIN! 🏆");
@@ -50,3 +57,28 @@ let countdown = setInterval(function() {
     }
   }
 }, 1000);
+function burstStars() {
+  const game = document.getElementById('game');
+  const emojis = ['⭐', '✨', '💫', '🌟', '⭐'];
+  
+  for (let i = 0; i < 8; i++) {
+    const pop = document.createElement('div');
+    pop.className = 'pop-star';
+    pop.textContent = emojis[i % emojis.length];
+    
+    // Start at the star's current position
+    pop.style.left = x + 20 + 'px';
+    pop.style.top = y + 20 + 'px';
+    
+    // Fly out in a random direction
+    const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.5;
+    const distance = 50 + Math.random() * 50;
+    pop.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+    pop.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+    
+    game.appendChild(pop);
+    
+    // Delete it after animation finishes so it doesn't pile up
+    setTimeout(() => pop.remove(), 800);
+  }
+}
