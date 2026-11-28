@@ -1,63 +1,68 @@
-body {
-  text-align: center;
-  font-family: Arial, sans-serif;
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
   background: #111;
   color: white;
+  font-family: Arial, sans-serif;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h1 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  text-align: center;
+}
+
+#timer, #score {
+  font-size: 18px;
+  margin: 2px;
+  text-align: center;
 }
 
 #game {
-  width: 500px;
-  height: 400px;
-  background: #222;
-  margin: 20px auto;
+  width: min(92vw, 420px);
+  height: min(62vh, 560px);
+  min-height: 380px;
   position: relative;
+  background: #222;
+  border: 2px solid gold;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3), 0 0 30px rgba(255, 0, 255, 0.2);
   overflow: hidden;
-
-  /* Nice curved corners */
-  border-radius: 25px;
-
-  /* Luminous glowing border */
-  border: 3px solid #FFD700;
-  box-shadow: 
-    0 0 15px #FFD700,
-    0 0 30px #FFA500,
-    0 0 50px #FF00FF;
+  touch-action: none;
 }
 
 #star {
-  font-size: 40px;
   position: absolute;
-  top: 50px;
-  left: 50px;
+  font-size: 52px;
   cursor: pointer;
-}
-
-#score, #timer {
-  font-size: 20px;
-  font-weight: bold;
-  margin: 5px;
+  line-height: 1;
 }
 
 button {
-  padding: 10px 20px;
+  margin-top: 14px;
+  padding: 12px 22px;
   font-size: 16px;
-  cursor: pointer;
-}
-
-#star {
-  font-size: 65px;
-  position: absolute;
-  top: 50px;
-  left: 50px;
-  cursor: pointer;
-  transition: none;
-}
-@keyframes glow {
-  0% { box-shadow: 0 0 15px #FFD700, 0 0 30px #FFA500; }
-  50% { box-shadow: 0 0 25px #00FFFF, 0 0 50px #FF00FF; }
-  100% { box-shadow: 0 0 15px #FFD700, 0 0 30px #FFA500; }
-}
-
-#game {
-  animation: glow 2s infinite;
+  border-radius: 10px;
+  border: none;
+  touch-action: manipulation;
 }
