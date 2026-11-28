@@ -1,5 +1,6 @@
 let score = 0;
 let time = 15;
+let isPaused = false;
 
 let scoreDiv = document.getElementById("score");
 let timerDiv = document.getElementById("timer");
@@ -12,6 +13,7 @@ let dx = 1;
 let dy = 0.7;
 
 function moveStar() {
+  if (isPaused) return;
   x = x + dx;
   y = y + dy;
 
@@ -47,6 +49,7 @@ star.onclick = function() {
 };
 
 let countdown = setInterval(function() {
+  if (isPaused) return;
   time--;
   timerDiv.innerText = "Time: " + time;
   if (time <= 0) {
@@ -86,4 +89,12 @@ document.getElementById('closePopup').addEventListener('click', function() {
   document.getElementById('winPopup').classList.add('hidden');
   // restart the game here - same code as your Play Again button
   location.reload();
+});
+document.getElementById('startStop').addEventListener('click', function() {
+  isPaused = !isPaused;
+  if (isPaused) {
+    this.textContent = "▶ Start";
+  } else {
+    this.textContent = "⏸ Stop";
+  }
 });
