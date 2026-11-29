@@ -33,16 +33,18 @@ function moveStar() {
 let starMover = setInterval(moveStar, 20);
 
 star.onclick = function() {
+    if (!isPlaying) return;
   score++;
   burstStars();
   scoreDiv.innerText = "Score: " + score;
 
   // WINNER CHECK - 30 catches!
   if (score >= 30) {
-    clearInterval(countdown);
-    clearInterval(starMover);
-    winnerDiv.innerText = "🏆 WINNER! 🏆You Are A Star Catcher Champion! 🏆";
-    winnerDiv.style.display = "block";
+  clearInterval(countdown);
+  clearInterval(starMover);
+  isPlaying = false;
+  document.getElementById('winScore').innerText = "You caught 30 / 30 stars!";
+  document.getElementById('winPopup').style.display = "flex";
     star.style.display = "none";
     document.getElementById('winPopup').classList.remove('hidden');
   }
