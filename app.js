@@ -108,8 +108,8 @@ function moveStar() {
   y = y + dy;
 
   const game = document.getElementById('game');
-  const maxX = game.clientWidth - 65;
-  const maxY = game.clientHeight - 65;
+  const maxX = game.clientWidth - 80;
+  const maxY = game.clientHeight - 80;
 
   if (x >= maxX) { dx = -dx; x = maxX; }
   if (x <= 0) { dx = -dx; x = 0; }
