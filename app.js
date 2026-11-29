@@ -56,7 +56,9 @@ let countdown = setInterval(function() {
     clearInterval(countdown);
     clearInterval(starMover);
     if (score < 30) {
-      alert("Time Up! You got " + score + " / 30. Try Again!");
+    clearInterval(countdown);
+document.getElementById('loseScore').innerText = "Time Up! You got " + score + " / 30";
+document.getElementById('losePopup').style.display = "flex";
     }
   }
 }, 1000);
@@ -97,4 +99,7 @@ document.getElementById('startStop').addEventListener('click', function() {
   } else {
     this.textContent = "⏸ Stop";
   }
+});
+document.getElementById('closeLose').addEventListener('click', function() {
+  location.reload();
 });
