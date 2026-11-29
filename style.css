@@ -113,7 +113,21 @@ button {
   width: 85%;
   max-width: 320px;
 }
-
 .popup-box .trophy { font-size: 60px; }
 .popup-box h2 { color: gold; margin: 10px 0; }
 .popup-box p { font-size: 18px; }
+.popup-box button {
+  background: gold;
+  color: #111;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 14px 28px;
+  margin-top: 18px;
+  margin-bottom: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#losePopup .popup-box h2 {
+  color: #ff5555;
+}
