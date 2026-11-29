@@ -105,3 +105,16 @@ document.getElementById('startStop').addEventListener('click', function() {
 document.getElementById('closeLose').addEventListener('click', function() {
   location.reload();
 });
+if (time <= 0) {
+  clearInterval(countdown);
+  clearInterval(starMover);
+  isPlaying = false;
+
+  if (score >= 30) {
+    return;
+  }
+
+  document.getElementById('loseScore').innerText = "Time Up! You got " + score + " / 30";
+  document.getElementById('losePopup').style.display = "flex";
+  document.getElementById('losePopup').classList.remove('hidden');
+} 
